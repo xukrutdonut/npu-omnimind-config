@@ -1,0 +1,8 @@
+def greeting(name):
+    print(f"Hey {name}, aquí tienes un modelo rápido para tu iGPU Intel Arc Ultra 9 Core.")
+    print("Propuesta A: Qwen2.5-Coder-1.5B-Instruct-INT4")
+    print(f"Velocidad estimada: ~43 tok/s en la iGPU.")
+    print("Uso: Excelente para desarrollo rápido de código y respuestas generales cortas.")
+
+Propuesta B:
+instalame esto:
