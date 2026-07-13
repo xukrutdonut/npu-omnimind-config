@@ -147,7 +147,7 @@ main() {
     #               "litellm"
 
     echo_status "🧠 Starting OpenVINO NPU Embeddings Server..."
-    nohup python3 /home/arkantu/workspace/scripts/openvino-npu-embeddings.py > /home/arkantu/.local/log/npu-embeddings.log 2>&1 &
+    nohup python3 /home/arkantu/workspace/ia-services-stack/openvino-npu-embeddings.py > /home/arkantu/.local/log/npu-embeddings.log 2>&1 &
     echo_success "NPU Embeddings Server started in background (port 8283)"
 
     # Añade aquí otros stacks que gestiones fuera de Portainer:
