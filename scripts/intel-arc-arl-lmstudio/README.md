@@ -1,6 +1,6 @@
 # Intel Arc ARL + LM Studio Optimization Guide
 
-> Tested on **Intel Arc ARL (Arrow Lake)** iGPU — Ubuntu 24.04 LTS, LM Studio 0.4.19, driver `xe`
+> Tested on **Intel Arc ARL (Arrow Lake)** iGPU — Ubuntu 26.04 LTS, LM Studio 0.4.19, driver `xe`
 
 ## 🏆 Results
 
@@ -27,7 +27,7 @@
 | Mesa | `25.x` via oibaf PPA |
 | LM Studio | 0.4.19 AppImage |
 | Backend | `llama.cpp-linux-x86_64-vulkan-avx2-2.25.0` |
-| OS | Ubuntu 24.04 LTS |
+| OS | Ubuntu 26.04 LTS |
 
 ---
 
@@ -35,7 +35,7 @@
 
 ### Step 1 — Mesa Update (`step1_mesa_update.sh`)
 
-**Why**: Ubuntu 24.04 ships Mesa 23.x which has incomplete Arc ARL support.
+**Why**: Ubuntu 26.04 ships Mesa 24.x which has incomplete Arc ARL support.
 The oibaf PPA provides Mesa 25.x with full Xe2 Vulkan support.
 
 ```bash
@@ -57,7 +57,7 @@ vulkaninfo 2>/dev/null | grep -E "driverName|driverInfo|deviceName"
 
 ### Step 2 — Force `xe` Kernel Driver (`step2_xe_driver.sh`)
 
-**Why**: Ubuntu 24.04 defaults to `i915` for Arc ARL. The `xe` driver provides
+**Why**: Ubuntu 26.04 defaults to `i915` for Arc ARL. The `xe` driver provides
 better power management, correct VRAM reporting, and improved Vulkan submit queues.
 
 ```bash
