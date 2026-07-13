@@ -13,9 +13,8 @@ import numpy as np
 # ---------------------------------------------------------------------------
 # Configuración
 # ---------------------------------------------------------------------------
-# Puedes cambiar el modelo por uno en español o multilingüe como:
-# intfloat/multilingual-e5-small o sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-DEFAULT_MODEL_ID = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+# Ajustado para coincidir con el modelo que estás usando en LM Studio:
+DEFAULT_MODEL_ID = os.getenv("EMBEDDING_MODEL", "nomic-ai/nomic-embed-text-v1.5")
 DEVICE = os.getenv("OPENVINO_DEVICE", "NPU")
 PORT = int(os.getenv("PORT", "8283"))  # Puerto distinto al del chat (8282)
 
@@ -29,9 +28,9 @@ def load_model():
     global _model, _tokenizer
     if _model is None:
         print(f"[*] Cargando {DEFAULT_MODEL_ID} en {DEVICE}...")
-        _tokenizer = AutoTokenizer.from_pretrained(DEFAULT_MODEL_ID)
+        _tokenizer = AutoTokenizer.from_pretrained(DEFAULT_MODEL_ID, trust_remote_code=True)
         # Export=True descarga los pesos de PyTorch y los convierte a OpenVINO IR
-        _model = OVModelForFeatureExtraction.from_pretrained(DEFAULT_MODEL_ID, export=True)
+        _model = OVModelForFeatureExtraction.from_pretrained(DEFAULT_MODEL_ID, export=True, trust_remote_code=True)
         _model.to(DEVICE)
         print("[*] ¡Modelo cargado correctamente en la NPU!")
 
